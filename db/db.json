@@ -1,17 +1,17 @@
 [
     {
-        "title": "asdfad",
-        "text": "asdfasdf",
+        "title": "Welcome!",
+        "text": "Click the + up top to write a new note, then the save icon to keep it.",
         "id": "7bfdd7dd-77db-47f3-8426-cfa8951f839f"
     },
     {
-        "title": "testTitle",
-        "text": "testText",
+        "title": "Grocery list",
+        "text": "Eggs\nMilk\nCoffee\nBread",
         "id": "efc079ad-b878-4f4e-8f15-1f97eb907c70"
     },
     {
-        "title": "testTitle3",
-        "text": "testText3",
+        "title": "Weekend plans",
+        "text": "Hike in the morning, finish the bootcamp homework in the afternoon.",
         "id": "b07eb11d-87f3-49e0-bfdb-829a0a66a2a7"
     }
 ]
