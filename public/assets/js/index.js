@@ -3,8 +3,10 @@ let noteText;
 let saveNoteBtn;
 let newNoteBtn;
 let noteList;
+let noteSearch;
 
 if (window.location.pathname === '/notes') {
+  noteSearch = document.querySelector('.note-search');
   noteTitle = document.querySelector('.note-title');
   noteText = document.querySelector('.note-textarea');
   saveNoteBtn = document.querySelector('.save-note');
@@ -50,8 +52,17 @@ const deleteNote = (id) =>
     },
   });
 
+// Highlights the note that is open in the list
+const highlightActiveNote = () => {
+  document.querySelectorAll('.list-container .list-group-item').forEach((li) => {
+    const note = li.dataset.note ? JSON.parse(li.dataset.note) : {};
+    li.classList.toggle('active-note', note.id !== undefined && note.id === activeNote.id);
+  });
+};
+
 const renderActiveNote = () => {
   hide(saveNoteBtn);
+  highlightActiveNote();
 
   if (activeNote.id) {
     noteTitle.setAttribute('readonly', true);
@@ -167,7 +178,19 @@ const renderNoteList = async (notes) => {
 
   if (window.location.pathname === '/notes') {
     noteListItems.forEach((note) => noteList[0].append(note));
+    highlightActiveNote();
+    handleNoteSearch();
   }
+};
+
+// Hides the notes whose titles don't match what is typed in the search box
+const handleNoteSearch = () => {
+  const search = noteSearch.value.trim().toLowerCase();
+
+  document.querySelectorAll('.list-container .list-group-item').forEach((li) => {
+    const title = li.querySelector('.list-item-title').innerText.toLowerCase();
+    li.classList.toggle('d-none', !title.includes(search));
+  });
 };
 
 // Gets notes from the db and renders them to the sidebar
@@ -178,6 +201,7 @@ if (window.location.pathname === '/notes') {
   newNoteBtn.addEventListener('click', handleNewNoteView);
   noteTitle.addEventListener('keyup', handleRenderSaveBtn);
   noteText.addEventListener('keyup', handleRenderSaveBtn);
+  noteSearch.addEventListener('input', handleNoteSearch);
 }
 
 getAndRenderNotes();

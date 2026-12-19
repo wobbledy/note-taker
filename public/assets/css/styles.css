@@ -84,6 +84,43 @@ body {
   background-color: #f1f9fb;
 }
 
+/* The note that is open right now */
+.list-container .list-group-item.active-note {
+  background-color: #e3f6fa;
+  border-left: 4px solid #0dcaf0;
+  font-weight: bold;
+}
+
+.navbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.icons i {
+  transition: transform 0.2s ease;
+}
+
+.icons i:hover {
+  transform: scale(1.2);
+}
+
+.note-title {
+  font-weight: 300;
+}
+
+.note-textarea {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.get-started {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.get-started:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(13, 202, 240, 0.4);
+}
+
 .note-container {
   padding: 0 25px;
 }
